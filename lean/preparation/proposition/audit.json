@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal or reversed pairs contribute zero. An empty prime set and a singleton prime set both have score zero, including the scalar input one.",
+      "clause": "distinct-prime-factor-score",
+      "conclusion": "The two finite sums yield the reciprocal gap score specified on printed page 381 and in the manuscript. Rational comparison preserves the order of these exact rational scores.",
+      "definitions": "The finite set of prime factors discards multiplicities. The increasing enumeration in the manuscript identifies the same ordered pairs as numerical comparison in the finite sum.",
+      "dependencies": "The definition uses the finite set of prime factors and rational inversion from Mathlib. Each retained gap is positive by the pair guard.",
+      "hypotheses": "Every nonzero summand has the smaller prime strictly below the larger prime. The natural subtraction therefore gives a positive denominator before its conversion to a rational.",
+      "nonvacuity": "A positive integer with prime factors two and three receives a contribution of one from that pair, so the definition can produce a positive score.",
+      "quantifiers": "For each input positive integer the definition ranges over every strictly ordered pair of its distinct prime factors, once per unordered pair.",
+      "scope_and_credit": "Erdős and Nicolas define this score on printed page 381. The adjacent prime factor score in the preceding definition ranges over consecutive factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff of zero or one leaves the product empty, with value one. A cutoff of two includes the prime two and yields two.",
+      "clause": "cutoff-prime-product",
+      "conclusion": "The product is the primorial at the given cutoff in the manuscript and printed page 381. Its factors are precisely the primes required by the source.",
+      "definitions": "The range ending before the successor of the cutoff gives precisely the natural numbers at most the cutoff. Filtering for primality and multiplying by the identity selects the intended factors.",
+      "dependencies": "The product uses Mathlib finite products, natural number ranges and natural primality. The identity value of the empty product is one.",
+      "hypotheses": "All retained factors are prime natural numbers and hence positive. The bound includes a prime equal to the cutoff whenever the cutoff is prime.",
+      "nonvacuity": "A cutoff of three yields six, with two distinct primes included. This also makes the comparison range contain positive competitors.",
+      "quantifiers": "The finite product is defined for each nonnegative integer cutoff. Every prime at or below the given cutoff contributes once.",
+      "scope_and_credit": "The authors introduce the prime product on printed page 381 immediately before the opening questions about records for the two reciprocal gap scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may be zero or one. Each then produces one, so the two comparison hypotheses exclude all competitors. At cutoff two, one is in the comparison domain.",
+      "clause": "cutoff-and-comparison-domains",
+      "conclusion": "The hypotheses select the domain of the score comparison exactly. The finite product is positive because every factor is positive and its empty value is one.",
+      "definitions": "The cutoff determines the product of primes up to and including it. The competitor denotes the smaller positive integer whose score is compared to the product score.",
+      "dependencies": "The natural number order expresses both domain conditions. A nonnegative real cutoff selects the same primes as its integer floor, so the natural cutoff captures each relevant product.",
+      "hypotheses": "The first implication requires the competitor to be positive. The next requires it to be strictly smaller than the product, as the manuscript stipulates.",
+      "nonvacuity": "At cutoff three, the competitor five is positive and less than the product six. The comparison hypotheses are simultaneously satisfiable.",
+      "quantifiers": "The two universal variables range over natural numbers. Every positive competitor strictly below the cutoff product is considered for each cutoff.",
+      "scope_and_credit": "The manuscript makes the ordinary positive factorization domain explicit. Printed page 381 defines strict records through comparisons with smaller integers in that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff two the candidate two and the eligible competitor one both score zero under the frozen empty sum convention. The score side of their strict comparison fails.",
+      "clause": "strict-score-record",
+      "conclusion": "The requested inequality puts the competitor score below the candidate score. A tied score for any eligible competitor defeats the strict record condition.",
+      "definitions": "The record definition takes the finite reciprocal gap score on both inputs. The candidate in the target is the prime product for the fixed cutoff.",
+      "dependencies": "Rational strict order compares the two finite scores exactly. The conditional pairs in the sums avoid zero denominators on every contributing term.",
+      "hypotheses": "A competitor is positive and strictly smaller than the candidate. Equality between the two integers falls outside the comparison domain.",
+      "nonvacuity": "Positive eligible competitors exist whenever the prime product exceeds one. The score comparison also has different values at cutoff three for candidate six and competitor five.",
+      "quantifiers": "For a candidate to set a record, its score must exceed the score of each positive integer strictly below the candidate.",
+      "scope_and_credit": "The champion definition on printed page 381 uses a strict score inequality. The record question applies that definition to the score over all distinct prime factor pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product cases satisfy the record condition vacuously. At cutoff two there is an eligible competitor with the same empty sum score.",
+      "clause": "every-cutoff-question",
+      "conclusion": "A proof of the proposition must establish strict score dominance for every eligible comparison. A counterexample is a cutoff with an eligible competitor whose score is at least that of the product.",
+      "definitions": "The candidate is the prime product and the score is the reciprocal sum over all pairs of distinct prime factors. Both are local definitions of the target.",
+      "dependencies": "The target imports Mathlib and defines the score and product locally. The conditional theorem of the article is cited as background for the same score.",
+      "hypotheses": "The universal statement requires only the positivity and size hypotheses on the competitor. Theorem Two assumes two prime distribution hypotheses for its separate eventual result.",
+      "nonvacuity": "There are cutoffs with many eligible competitors, for instance cutoff three and competitor five. The source question has substantive comparisons on its stated domain.",
+      "quantifiers": "The positive proposition asks for the record condition at every cutoff and for every eligible positive competitor. The manuscript states the cutoff quantifier explicitly.",
+      "scope_and_credit": "Erdős and Nicolas pose the second opening question on printed page 381. Their conditional eventual theorem starts on page 383 and their minimum-cutoff question appears on page 388.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "416f0e4a4d1f0c7a56e76a048141e6cdd18fcff7b491810575c584263d3f948e",
+  "repository": "lean4human/L4H-20261212-035156-E514-PrimorialRecordsForReciprocalPrimeFactorGaps",
+  "reviewer_operation": "site-review-1I0cCG-IeGaATQV6TDef1zf-r9xnb2Bqlec5DZ4nHwU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 381 supplies the increasing factor list, the reciprocal sum over all distinct prime factor pairs, the prime product and strict champion definition. The second opening question asks whether the prime product is a champion for that all-pairs score. The manuscript makes the cutoff convention and the positive comparison domain explicit. Every positive real cutoff gives the same prime product as its integer floor, and a cutoff below the first prime has product one. Theorem Two on printed page 383 is a conditional result about eventual failure, and the authors ask the separate least-cutoff question on page 388.",
+  "source_digest": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948",
+  "target_id": "proposition"
+}
