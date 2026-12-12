@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, list its distinct prime divisors in increasing order as $q_1<\\cdots<q_k$. Define\n$$\\widehat h(n)=\\sum_{1\\le i<j\\le k}\\frac{1}{q_j-q_i},$$\nwith an empty sum equal to zero.",
+      "id": "distinct-prime-factor-score",
+      "lean_fragment": "let gapSum : ℕ → ℚ := fun n =>\n    Finset.sum n.primeFactors fun p =>\n      Finset.sum n.primeFactors fun q =>\n        if p < q then ((q - p : ℕ) : ℚ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer cutoff $x$, let\n$$n(x)=\\prod_{\\substack{p\\le x\\\\p\\ \\mathrm{prime}}}p,$$\nwith an empty product equal to one.",
+      "id": "cutoff-prime-product",
+      "lean_fragment": "let primorial : ℕ → ℕ := fun x =>\n    Finset.prod ((Finset.range (x + 1)).filter Nat.Prime) id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is a nonnegative integer. The integers whose scores are compared are positive.",
+      "id": "cutoff-and-comparison-domains",
+      "lean_fragment": "∀ x m : ℕ, 0 < m → m < primorial x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ sets a record for $\\widehat h$ if $\\widehat h(m)<\\widehat h(n)$ for every positive integer $m<n$.",
+      "id": "strict-score-record",
+      "lean_fragment": "m < primorial x → gapSum m < gapSum (primorial x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $n(x)$ set a record for $\\widehat h$ for every cutoff $x$?",
+      "id": "every-cutoff-question",
+      "lean_fragment": "∀ x m : ℕ, 0 < m → m < primorial x → gapSum m < gapSum (primorial x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the prime product at every nonnegative integer cutoff with every smaller positive integer. It counts each distinct pair once and requires strict score dominance.",
+      "credit": "Paul Erdős and Jean-Louis Nicolas asked the question on printed page 381 of their 1989 article. Their second theorem proves eventual failure of the record property under two stated prime distribution hypotheses.",
+      "motivation": "The question asks whether taking all the smallest primes up to a cutoff produces a new record for the sum of reciprocal gaps across distinct prime factor pairs.",
+      "statement": "For a positive integer $n$, list its distinct prime divisors in increasing order as $q_1<\\cdots<q_k$. Define\n$$\\widehat h(n)=\\sum_{1\\le i<j\\le k}\\frac{1}{q_j-q_i},$$\nwith an empty sum equal to zero. For a nonnegative integer cutoff $x$, let\n$$n(x)=\\prod_{\\substack{p\\le x\\\\p\\ \\mathrm{prime}}}p,$$\nwith an empty product equal to one. A positive integer $n$ sets a record for $\\widehat h$ if $\\widehat h(m)<\\widehat h(n)$ for every positive integer $m<n$.\n\nDoes $n(x)$ set a record for $\\widehat h$ for every cutoff $x$?",
+      "title": "Do primorials set records for reciprocal gaps between prime factors?"
+    },
+    "zh": {
+      "contribution": "形式陈述取遍非负整数截点，对每个更小的正整数作比较。每对互异质因子只计一次，纪录要求乘积的得分严格更高。",
+      "credit": "保罗·埃尔德什与让-路易·尼古拉在一九八九年论文印刷页第三百八十一页提出此问。他们的定理二在两项素数分布假设下证明所有充分大的截点均失去纪录。",
+      "motivation": "把截点以内的素数全部相乘，可以检验该乘积是否在互异质因子对的差的倒数和上创下纪录。",
+      "statement": "对正整数 $n$，将它的互异质因子按递增顺序记为 $q_1<\\cdots<q_k$。定义\n$$\\widehat h(n)=\\sum_{1\\le i<j\\le k}\\frac{1}{q_j-q_i},$$\n其中空和为零。对非负整数截点 $x$，令\n$$n(x)=\\prod_{\\substack{p\\le x\\\\p\\ \\text{为素数}}}p,$$\n其中空积为一。若对每个小于 $n$ 的正整数 $m$ 都有 $\\widehat h(m)<\\widehat h(n)$，就称 $n$ 创下 $\\widehat h$ 的严格纪录。\n\n对于每个截点 $x$，$n(x)$ 都能创下 $\\widehat h$ 的严格纪录吗？",
+      "title": "素数连乘积是否总能创下全体质因子对的差的倒数和纪录"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035156-E514-PrimorialRecordsForReciprocalPrimeFactorGaps",
+  "review_scope": {
+    "boundary_cases": "An empty prime product is one and a score with fewer than two prime factors is zero. Ties defeat a strict record when the competitor is eligible.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asks whether every prime product has a strictly higher score than each of its eligible competitors.",
+      "correspondence": "The finite sets encode distinct factors and the order guard counts each pair once. The prime filter and the two strict comparisons encode the manuscript directly.",
+      "definitions": "The score adds the reciprocal of the positive gap of each pair of distinct prime factors. The candidate multiplies all primes up to and including the cutoff.",
+      "hypotheses": "The cutoff is a nonnegative integer. Each tested competitor is positive and strictly smaller than the cutoff prime product.",
+      "reviewer": "site-review-1I0cCG-IeGaATQV6TDef1zf-r9xnb2Bqlec5DZ4nHwU",
+      "scope": "This target captures the all-pairs question of the opening discussion. The adjacent-pair question, the later minimum-cutoff question and the positive-divisor threshold conjecture each specify separate obligations.",
+      "source_statement": "Printed page 381 introduces the prime product and asks its second champion question for the score over all pairs of distinct prime factors."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, primality and the prime factors of a natural number, natural order, and rational arithmetic.",
+    "domains": "The cutoff and the competing positive integer are natural numbers. The scores use exact rational reciprocals and sums.",
+    "nonvacuity": "The prime product exceeds one from cutoff two onward, so there are smaller positive competitors. Cutoff three gives the product six and permits competitor five.",
+    "preparer": "site-publication-54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
+    "reviewer": "site-review-1I0cCG-IeGaATQV6TDef1zf-r9xnb2Bqlec5DZ4nHwU",
+    "source_sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948",
+    "target_digest": "fc0dda7f9926cc81fa5deb3cadc6b074a071297c30a9ab124802f6574584273b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Jean-Louis Nicolas"
+    ],
+    "locator": "Printed page 381, the second champion question in the opening discussion, after the definitions of the prime factor sums and the strict champion condition.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Jean-Louis Nicolas posed the question. Their second theorem proves that all sufficiently large cutoffs fail to give a record under the two prime distribution hypotheses stated before that theorem.",
+    "revision": "54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
+    "sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948"
+  },
+  "source_digest": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948",
+  "sources": {
+    "README.md": {
+      "sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primorial : ℕ → ℕ := fun x =>\n    Finset.prod ((Finset.range (x + 1)).filter Nat.Prime) id\n  let gapSum : ℕ → ℚ := fun n =>\n    Finset.sum n.primeFactors fun p =>\n      Finset.sum n.primeFactors fun q =>\n        if p < q then ((q - p : ℕ) : ℚ)⁻¹ else 0\n  ∀ x m : ℕ, 0 < m → m < primorial x → gapSum m < gapSum (primorial x)\n",
+    "state": "preparing",
+    "target_digest": "fc0dda7f9926cc81fa5deb3cadc6b074a071297c30a9ab124802f6574584273b"
+  },
+  "target_id": "proposition"
+}
