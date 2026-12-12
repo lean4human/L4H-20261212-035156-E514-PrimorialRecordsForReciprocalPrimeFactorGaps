@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035156-E514-PrimorialRecordsForReciprocalPrimeFactorGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, list its distinct prime divisors in increasing order as $q_1<\\cdots<q_k$. Define\n$$\\widehat h(n)=\\sum_{1\\le i<j\\le k}\\frac{1}{q_j-q_i},$$\nwith an empty sum equal to zero. For a nonnegative integer cutoff $x$, let\n$$n(x)=\\prod_{\\substack{p\\le x\\\\p\\ \\mathrm{prime}}}p,$$\nwith an empty product equal to one. A positive integer $n$ sets a record for $\\widehat h$ if $\\widehat h(m)<\\widehat h(n)$ for every positive integer $m<n$.\n\nDoes $n(x)$ set a record for $\\widehat h$ for every cutoff $x$?",
+          "title": "Do primorials set records for reciprocal gaps between prime factors?",
+          "value": "The record question tests whether the product of the smallest primes strictly maximizes the reciprocal gap sum among positive integers up to that product. The sum measures the spacing between all pairs of distinct prime factors."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，将它的互异质因子按递增顺序记为 $q_1<\\cdots<q_k$。定义\n$$\\widehat h(n)=\\sum_{1\\le i<j\\le k}\\frac{1}{q_j-q_i},$$\n其中空和为零。对非负整数截点 $x$，令\n$$n(x)=\\prod_{\\substack{p\\le x\\\\p\\ \\text{为素数}}}p,$$\n其中空积为一。若对每个小于 $n$ 的正整数 $m$ 都有 $\\widehat h(m)<\\widehat h(n)$，就称 $n$ 创下 $\\widehat h$ 的严格纪录。\n\n对于每个截点 $x$，$n(x)$ 都能创下 $\\widehat h$ 的严格纪录吗？",
+          "title": "素数连乘积是否总能创下全体质因子对的差的倒数和纪录",
+          "value": "此题询问从最小素数开始的连乘积，能否在不超过它的正整数中严格最大化倒数差和。该和由所有互异质因子对的间距决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Jean-Louis Nicolas"
+        ],
+        "locator": "Printed page 381, the second champion question in the opening discussion, after the definitions of the prime factor sums and the strict champion condition.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Jean-Louis Nicolas posed the question. Their second theorem proves that all sufficiently large cutoffs fail to give a record under the two prime distribution hypotheses stated before that theorem.",
+        "revision": "54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
+        "sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948"
+      },
+      "state": "preparing",
+      "target_digest": "fc0dda7f9926cc81fa5deb3cadc6b074a071297c30a9ab124802f6574584273b"
+    }
+  }
 }
