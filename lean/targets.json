@@ -24,6 +24,30 @@
           "value": "此题询问从最小素数开始的连乘积，能否在不超过它的正整数中严格最大化倒数差和。该和由所有互异质因子对的间距决定。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty prime product is one and a score with fewer than two prime factors is zero. Ties defeat a strict record when the competitor is eligible.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asks whether every prime product has a strictly higher score than each of its eligible competitors.",
+          "correspondence": "The finite sets encode distinct factors and the order guard counts each pair once. The prime filter and the two strict comparisons encode the manuscript directly.",
+          "definitions": "The score adds the reciprocal of the positive gap of each pair of distinct prime factors. The candidate multiplies all primes up to and including the cutoff.",
+          "hypotheses": "The cutoff is a nonnegative integer. Each tested competitor is positive and strictly smaller than the cutoff prime product.",
+          "reviewer": "site-review-1I0cCG-IeGaATQV6TDef1zf-r9xnb2Bqlec5DZ4nHwU",
+          "scope": "This target captures the all-pairs question of the opening discussion. The adjacent-pair question, the later minimum-cutoff question and the positive-divisor threshold conjecture each specify separate obligations.",
+          "source_statement": "Printed page 381 introduces the prime product and asks its second champion question for the score over all pairs of distinct prime factors."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, primality and the prime factors of a natural number, natural order, and rational arithmetic.",
+        "domains": "The cutoff and the competing positive integer are natural numbers. The scores use exact rational reciprocals and sums.",
+        "evidence": {
+          "audit_sha256": "6248808642999a42ac8c234207d2b6bd1d07221159e49f07a09bb1128b19738d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "416f0e4a4d1f0c7a56e76a048141e6cdd18fcff7b491810575c584263d3f948e"
+        },
+        "nonvacuity": "The prime product exceeds one from cutoff two onward, so there are smaller positive competitors. Cutoff three gives the product six and permits competitor five.",
+        "preparer": "site-publication-54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
+        "reviewer": "site-review-1I0cCG-IeGaATQV6TDef1zf-r9xnb2Bqlec5DZ4nHwU",
+        "source_sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948",
+        "target_digest": "fc0dda7f9926cc81fa5deb3cadc6b074a071297c30a9ab124802f6574584273b"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "54f48e581c56775e50ca0ec90aa0ecb85e6aae18",
         "sha256": "32383eb55450761f164150260c1b297549268019005f72259ae36fb01202e948"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc0dda7f9926cc81fa5deb3cadc6b074a071297c30a9ab124802f6574584273b"
     }
   }
